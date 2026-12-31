@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "description": "Update rules for a Mac, in the same form as inventory/policies.json. To protect something on this computer, put a file with the same form in ~/.config/control-panel/rules.json and add its exact id there with PINNED_GUARDRAIL. An update of the panel replaces this file, not that one.",
+  "exact": {},
+  "patterns": [
+    {"id_prefix": ["app:", "brew-cask:"], "match_fields": ["id", "bundle_id"], "update_policy": "IT_MSP", "notes": "Put there by the company that looks after this Mac.",
+     "patterns": ["app:com.microsoft.companyportal*", "brew-cask:intune-company-portal", "app:com.microsoft.wdav*", "brew-cask:microsoft-defender*", "app:com.jamf*", "app:com.kandji*", "app:io.kandji*", "app:com.crowdstrike*", "app:com.sentinelone*", "app:com.addigy*", "app:com.mosyle*", "app:com.airwatch*", "app:com.vmware.hub*", "app:com.tanium*"]},
+    {"id_prefix": ["vscode-ext:", "cursor-ext:", "antigravity-ext:"], "match_fields": ["extra.pinned"], "patterns": ["true"], "update_policy": "PINNED_GUARDRAIL", "notes": "Pinned in the editor."},
+    {"patterns": ["brew-formula:*", "npm-global:*", "pnpm-global:*", "bun-global:*", "uv-tool:*", "pipx:*", "cargo-crate:*", "dotnet-tool:*", "vscode-ext:*", "cursor-ext:*", "antigravity-ext:*"], "update_policy": "SAFE_AUTO"},
+    {"patterns": ["brew-cask:*", "cli:*"], "update_policy": "SKIP_IF_RUNNING"}
+  ]
+}

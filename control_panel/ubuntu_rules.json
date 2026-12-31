@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "description": "Update rules for Ubuntu, in the same form as inventory/policies.json for the Mac. To protect something on this computer, put a file with the same form in ~/.config/control-panel/rules.json and add its exact id there with PINNED_GUARDRAIL. An update of the panel replaces this file, not that one.",
+  "exact": {},
+  "patterns": [
+    {"id_prefix": ["vscode-ext:", "cursor-ext:", "antigravity-ext:"], "match_fields": ["extra.pinned"], "patterns": ["true"], "update_policy": "PINNED_GUARDRAIL", "notes": "Pinned in the editor."},
+    {"patterns": ["apt:*", "apt-app:*", "snap:*", "flatpak:*", "npm-global:*", "pnpm-global:*", "bun-global:*", "uv-tool:*", "pipx:*", "cargo-crate:*", "dotnet-tool:*", "brew-formula:*", "brew-cask:*", "vscode-ext:*", "cursor-ext:*", "antigravity-ext:*"], "update_policy": "SAFE_AUTO"},
+    {"patterns": ["cli:*"], "update_policy": "SKIP_IF_RUNNING"}
+  ]
+}
